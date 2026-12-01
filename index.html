@@ -7,10 +7,10 @@
 <title>HAWK Spiral Toolkit</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Layout: navy top bar and pastel rounded boxes, one colour per step as in the manuscript's Figure 2:
+/* Layout: navy top bar and pastel rounded boxes, one colour per step:
    1 yellow · 2 green · 3 teal · 4 blue · 5 purple · 6 pink. The board reads from top to bottom and left to right:
-   cycle details | worker-attributes band over steps 1-6 | step 1 snapshot, steps 2-6 per technology function,
-   review of the framework. Under 1100px every function row becomes its own card. Single light look. */
+   cycle details | worker-attributes band over steps 1-6 | step 1 snapshot, steps 2-6 per technology function.
+   Under 1100px every function row becomes its own card. Single light look. */
 :root{
   --navy:#0b1b3f; --bg:#eef0f3; --ink:#0b1b3f; --muted:#3b4560; --soft:#6b7590; --white:#ffffff;
   --cyan:#41c3ec; --cyan-hover:#6ad3f2;
@@ -19,7 +19,7 @@
   --yellow:#fce9a9; --yellow-b:#f0d34a;
   --grey:#f5f6f8; --grey-b:#c7ccd6;
   --lilac:#eae7f6; --lilac-b:#b3a8e0;
-  --s1:#fce9a9; --s1-b:#f0d34a;   /* step colours, following Figure 2 */
+  --s1:#fce9a9; --s1-b:#f0d34a;   /* step colours */
   --s2:#d9f2c9; --s2-b:#9fd65c;
   --s3:#cdf2ea; --s3-b:#4ec7ac;
   --s4:#c9eefb; --s4-b:#41c3ec;
@@ -49,7 +49,6 @@ html{scroll-padding-top:var(--sticky-h, 0px)}
 .brand{display:flex;align-items:center;gap:14px;min-width:0}
 .brand h1{font-size:20px;font-weight:600;letter-spacing:.3px;line-height:1.2}
 .brand p{margin:2px 0 0;font-size:13px;opacity:.8}
-.draft{display:inline-block;margin-left:8px;vertical-align:2px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(255,255,255,.12);border-radius:999px;padding:2px 9px}
 @media (max-width:900px){.brand h1{font-size:17px}}
 .mast-right{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
 .tabs{display:flex;gap:4px;background:rgba(255,255,255,.1);padding:4px;border-radius:10px}
@@ -115,13 +114,12 @@ html{scroll-padding-top:var(--sticky-h, 0px)}
 .is-canvas .viewport.panning{cursor:grabbing}
 .bcol{display:contents}
 /* board view: details on top, then the worker-attributes band over all six steps, then
-   step 1 | steps 2-6 | review, read from left to right */
-.is-canvas .board{position:absolute;left:0;top:0;width:3610px;max-width:none;margin:0;padding:48px;transform-origin:0 0;display:grid;grid-template-columns:960px 1780px 520px;column-gap:126px;row-gap:28px;align-items:start}
+   step 1 | steps 2-6, read from left to right */
+.is-canvas .board{position:absolute;left:0;top:0;width:2962px;max-width:none;margin:0;padding:48px;transform-origin:0 0;display:grid;grid-template-columns:960px 1780px;column-gap:126px;row-gap:28px;align-items:start}
 .is-canvas .board.two{width:2962px;grid-template-columns:960px 1780px}
 .is-canvas .bcol{display:flex;flex-direction:column;gap:14px;flex:none}
 .is-canvas .bcol-left{width:960px;grid-column:1;grid-row:3}
 .is-canvas .bcol-mid{width:1780px;grid-column:2;grid-row:3;position:relative}
-.is-canvas .bcol-right{width:520px;grid-column:3;grid-row:3;position:relative}
 .is-canvas .board > .btop{grid-column:1;grid-row:1}   /* template: intro and cycle details above step 1 */
 .is-canvas .board.two > .btop{grid-column:1 / 3;flex-direction:row;align-items:flex-start;gap:24px}
 .is-canvas .board.two > .btop > .intro{flex:0 0 900px}
@@ -240,23 +238,6 @@ html{scroll-padding-top:var(--sticky-h, 0px)}
 .summary h2{font-size:20px;font-weight:500}
 .summary .lede{margin:2px 0 0;color:var(--muted);font-size:13.5px;font-style:italic}
 .sum-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}
-.rev-q{font-size:13.5px;font-weight:600;margin:0 0 4px}
-.rate{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,30px) 24px;gap:5px 6px;align-items:center;font-size:13px}
-.rate .rh{font-size:11.5px;font-weight:700;color:var(--muted);text-align:center}
-.rate .rl{line-height:1.25}
-.rate .rl .gn{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;margin-right:6px;font-size:11.5px;font-weight:700;border:2px solid var(--grey-b);background:var(--white)}
-.rate .rl .gn.wa{border-color:transparent;background:linear-gradient(var(--white),var(--white)) padding-box,var(--rainbow) border-box}
-.rate .r{position:relative;cursor:pointer}
-.rate .r input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.rate .r span{display:grid;place-items:center;height:28px;border-radius:8px;border:1.5px solid var(--chip-line);background:rgba(255,255,255,.8);font-weight:600}
-.rate .r:hover span{border-color:var(--navy)}
-.rate .r input:checked + span{background:var(--navy);border-color:var(--navy);color:var(--white)}
-.rate .r input:focus-visible + span{outline:2px solid var(--cyan);outline-offset:1px}
-.rate .rc{border:0;background:none;color:var(--soft);font-size:16px;line-height:1;cursor:pointer;padding:0;width:24px;height:24px;border-radius:6px}
-.rate .rc:hover{background:#e7e9ee;color:var(--ink)}
-.rate-scale{margin:4px 0 0;font-size:12px;color:var(--muted)}
-@container board (max-width:900px){.sum-fields{grid-template-columns:1fr}}
-.review .sum-fields{grid-template-columns:1fr}
 
 /* ---------- examples ---------- */
 .ex-pick{display:flex;flex-wrap:wrap;gap:6px}
@@ -316,7 +297,6 @@ footer.src p{margin:0}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 
 @media print{
-  .rate .rc{visibility:hidden}
   .toolbar{display:none!important}
   .mast{position:static!important}
   .viewport{height:auto!important;overflow:visible!important;background:none!important}
@@ -338,7 +318,7 @@ footer.src p{margin:0}
   <div class="wrap">
     <div class="brand">
       <div>
-        <h1><span id="fw-short">HAWK Spiral</span> · <span id="fw-sub">Design Toolkit</span><span class="draft" id="fw-status">Draft</span></h1>
+        <h1><span id="fw-short">HAWK Spiral</span> · <span id="fw-sub">Design Toolkit</span></h1>
         <p id="fw-full">Human-Centric AI Work-System Design Kit (HAWK)</p>
       </div>
     </div>
@@ -404,9 +384,6 @@ footer.src p{margin:0}
        <div class="bcol bcol-mid">
         <div class="scroll"><div class="grid" id="tpl-grid"></div></div>
        </div>
-       <div class="bcol bcol-right">
-        <section class="summary review" id="tpl-review" aria-labelledby="tpl-rev-h"></section>
-       </div>
       </div>
     </div>
   </section>
@@ -465,19 +442,16 @@ footer.src p{margin:0}
    CONTENT — everything below this line up to "STRUCTURE" is text.
    Replace or extend it without touching the rendering code.
    Empty strings render as "To follow" / "Guidance to follow".
-   Source: HAWK Spiral manuscript, revised version of 2 November 2026
-   (Figures 1-2, Tables 1-2, Appendices A-E).
    ===================================================================== */
 /* Name and version; the storage keys are kept from earlier versions so saved work still loads */
 const FRAMEWORK = {
   short:"HAWK Spiral",
   full:"Human-Centric AI Work-System Design Kit (HAWK)",
-  status:"Draft",
-  version:"Version 19 · HAWK Spiral only · 27 November 2026",
+  version:"Version 20 · 1 December 2026",
   storageKey:"haispiral-wdc-v1",
   uiKey:"haispiral-ui-v1",
 };
-/* The six steps (Figure 2, Sections 4.2-4.7) */
+/* The six steps */
 const STEPS = [
   {
     n:1,
@@ -516,13 +490,13 @@ const STEPS = [
     about:"Specify coordinated intervention directions in five domains: task characteristics, knowledge characteristics, social characteristics, work context characteristics and AI-enabled technology design. For each, consider the affected roles, the proposed change, who implements it, the resources needed, and how it addresses the issue and principle. After implementation, review the result against the snapshot; it becomes the updated snapshot for the next HAWK Spiral cycle.",
   },
 ];
-/* Step 1: one shared snapshot per work dimension (Table C1 column 1, Table E1) */
+/* Step 1: one shared snapshot per work dimension */
 const SNAPSHOT_COLS = [
   { id:"current", label:"Work snapshot", prompt:null },   /* prompt per characteristic: WORK_DIMS.now */
   { id:"pain", label:"Pain points", prompt:"What is difficult now, and how do you know?" },
   { id:"needs", label:"Needs at work", prompt:"What do workers need to do this work well?" },
 ];
-/* Step 2: technology function categories (Appendix D, Table D1) */
+/* Step 2: technology function categories */
 const FUNCTIONS = [
   {
     id:"guidance",
@@ -561,7 +535,7 @@ const FUNCTIONS = [
     example:"Following authorization of a revised welding setting, the controller applies the new current to the welding equipment.",
   },
 ];
-/* Work characteristics (Table 1, Appendix A). 'now' and 'effect' are neutral guiding questions;
+/* Work characteristics. 'now' and 'effect' are neutral guiding questions;
    'elements' (what each characteristic covers) only appears in the step information */
 const WORK_DIMS = [
   {
@@ -597,7 +571,7 @@ const WORK_DIMS = [
     elements:"Ergonomics, physical demands, work conditions, equipment use",
   },
 ];
-/* Step 6: intervention domains (Section 4.7, Figure 2). 'prompt' is a neutral question; 'covers' only appears in the step information */
+/* Step 6: intervention domains. 'prompt' is a neutral question; 'covers' only appears in the step information */
 const INTERVENTION_DIMS = [
   { id:"task", label:"Task characteristics", prompt:"What could be changed in the tasks to address the issue?",
     covers:"Task allocation, autonomy, work sequencing, exception handling" },
@@ -610,7 +584,7 @@ const INTERVENTION_DIMS = [
   { id:"tech", label:"AI-enabled technology design", prompt:"How could the technology be designed to address the issue?",
     covers:"Interface design, information visibility, alert management, operating modes, access permissions, system recovery" },
 ];
-/* Step 5: work-system design principles (Table 2) */
+/* Step 5: work-system design principles */
 const PRINCIPLES = [
   {
     id:"A",
@@ -633,7 +607,7 @@ const PRINCIPLES = [
     def:"Make roles, information dependencies, handovers and exception routes clear enough for people to coordinate with AI-supported functions and with one another.",
   },
 ];
-/* Worker attributes: three dimensions (Section 2.3, Appendix B) */
+/* Worker attributes: three dimensions */
 const ATTR_DIMS = [
   {
     id:"D",
@@ -651,7 +625,7 @@ const ATTR_DIMS = [
     def:"Work-related motivation and personal initiative, relevant to expressed preferences, participation and proactive contributions to redesign. They do not determine performance or entitlement to participation.",
   },
 ];
-/* Worker attributes (Table B1): operational definition and illustrative AI-enabled redesign use */
+/* Worker attributes: operational definition and illustrative AI-enabled redesign use */
 const ATTRIBUTES = [
   {
     id:"age",
@@ -711,7 +685,7 @@ const EXAMPLES = [
   {
     id:"line-a",
     title:"Appliance assembly work system",
-    subtitle:"Fictional illustration · Company A, Line A · Manuscript Appendix E. All case details and numerical values are constructed for illustration, not observed empirical results.",
+    subtitle:"Fictional illustration · Company A, Line A. All case details and numerical values are constructed for illustration, not observed empirical results.",
     context:{
       users:"The illustrative design team includes a production manager responsible for decisions, a manufacturing engineer facilitating the analysis, and workers from both shifts who describe actual practices and exceptions. Quality, training, ergonomics, maintenance and technology specialists examine relevant evidence and requirements. Participation by affected workers is part of work-system redesign, not merely the operation of newly introduced technology.",
       boundary:"Company A assembles three variants of control modules for domestic ventilation units. Line A has six operators per shift across assembly, inspection, rework and material handling, with an additional shift leader. The defined system extends from kitted order release to release for packing, including local allocation and handovers. Other production lines and upstream purchasing fall outside the boundary.",
@@ -882,7 +856,6 @@ const L = {
     btnManual:"Manual",
     appSpiral:"HAWK Spiral",
     goto:"Go to",
-    gReview:"Review",
     gContext:"Example context",
     showGuide:"Show guidance",
     pageView:"Page view",
@@ -890,7 +863,7 @@ const L = {
     fit:"Fit",
     introTpl:"Work through one HAWK Spiral cycle. Describe the current work in step 1, then follow each technology function from left to right through steps 2 to 6. Keep the worker attributes in mind throughout. New here? Take the tour or open the manual.",
     hintTpl:"Drag the background to move · Ctrl + scroll or pinch to zoom · Hold Space to drag from anywhere",
-    introEx:"A worked example from the manuscript (Appendix E) showing how a team might work through one HAWK Spiral cycle for one work system. It is an illustration, not an empirical finding.",
+    introEx:"A worked example showing how a team might work through one HAWK Spiral cycle for one work system. It is an illustration, not an empirical finding.",
     hintEx:"Drag to move · Ctrl + scroll or pinch to zoom",
     dOrg:"Organisation",
     dBoundary:"Work system and boundary",
@@ -899,7 +872,7 @@ const L = {
     dDate:"Date",
     dCycle:"HAWK Spiral cycle no.",
     snapNoteTpl:"Fill this in once: it is the shared starting point for all technology functions.",
-    snapNoteEx:"The shared baseline for Line A (Table E1).",
+    snapNoteEx:"The shared baseline for Line A.",
     filled:"filled",
     changeLabel:"Description of the technology function",
     changePh:"Which technology would perform this function, which pain point or need from Step 1 does it address, and what should it make possible for workers?",
@@ -907,12 +880,6 @@ const L = {
     issuePh:"Consider factors such as:\n• Information availability\n• Time pressure\n• Decision authority\n• Competency requirements\n• Coordination dependencies\n• Physical working conditions\n• Access to support\n• Other factors",
     otherPr:"Other principle",
     otherPrPh:"Your own principle, if none of the four fits",
-    revTitle:"Review of the framework",
-    revLede:"For participants in a co-design workshop: please share your view of the HAWK Spiral. Your answers are saved with this cycle and included when you export it.",
-    revUseful:"How useful is the toolkit in practice?",
-    revEase:"How easy to use is it?",
-    revComplete:"How complete is the current framework?",
-    revClarity:"How clear was each part?", revLo:"1 = very unclear", revHi:"5 = very clear", revClear:"Clear rating",
     step:"Step",
     tbd:"To follow",
     pSnap:"Snapshot",
@@ -921,7 +888,6 @@ const L = {
     confirmQ:"Clear every entry in the template? Save a file first if you want to keep them.",
     confirmYes:"Clear entries",
     confirmNo:"Keep entries",
-    source:"Built from the revised HAWK Spiral manuscript (version 2 November 2026): Figures 1 and 2, Tables 1 and 2, Appendices A, B, D and E. The illustrative example is Appendix E.",
     keep:"Entries are kept in this browser on this device; save a file to keep or share them.",
     gWa:"Worker attributes",
     cycleLabel:"In this cycle",
@@ -931,10 +897,10 @@ const L = {
     waSafe:"Record considerations for worker groups, not individuals.",
     waPh:"Notes",
     waAbout:"Worker attributes are individual-level characteristics that may influence how workers perform, experience and shape their work. They are cross-cutting inputs, not a separate step, and stay distinct from work characteristics (properties of the work itself) and contextual conditions (such as organizational resources, access to training, information availability and decision authority). Opportunity is not a worker attribute: it is a situational condition that redesign can change. Document which attributes were considered, the evidence for their relevance, and how they contributed to the design.",
-    waUse:"Illustrative use (Table B1)",
+    waUse:"Illustrative use",
     waSafeLong:"Use attributes only for a defined design purpose and at group level. Never use demographic categories to infer capabilities or task suitability, and collect psychological information only proportionately and voluntarily.",
-    dimsCover:"What each work characteristic covers (Appendix A):",
-    domainsCover:"What each domain can include (Section 4.7):",
+    dimsCover:"What each work characteristic covers:",
+    domainsCover:"What each domain can include:",
     example:"Example",
     tourStart:"Start the tour",
     tourSkip:"Skip",
@@ -958,7 +924,6 @@ const L = {
     btnManual:"Help",
     appSpiral:"HAWK Spiral",
     goto:"Go to",
-    gReview:"Your opinion",
     gContext:"About the example",
     showGuide:"Show help text",
     pageView:"Show as page",
@@ -966,7 +931,7 @@ const L = {
     fit:"Show all",
     introTpl:"Fill in one round in six steps. Start with step 1: how is the work done now? Then go to the right, one technology at a time. Think about different workers in every step. New here? Take the tour or open Help.",
     hintTpl:"Drag the empty background to move. Use Ctrl and scroll, or two fingers, to zoom in and out.",
-    introEx:"This is a made-up example from the paper. It shows how a team could fill in one round for one production line.",
+    introEx:"This is a made-up example. It shows how a team could fill in one round for one production line.",
     hintEx:"Drag the empty background to move. Use Ctrl and scroll, or two fingers, to zoom in and out.",
     dOrg:"Company",
     dBoundary:"Which part of the work?",
@@ -983,12 +948,6 @@ const L = {
     issuePh:"Think about:\n• Is the information there?\n• Time pressure\n• Who may decide\n• Skills that are needed\n• Who depends on whom\n• The workplace (noise, light, lifting)\n• Getting help\n• Other things",
     otherPr:"Other goal",
     otherPrPh:"Your own goal, if none of the four fits",
-    revTitle:"Your opinion",
-    revLede:"Did you take part in a workshop? Please tell us what you think of the HAWK Spiral. Your answers are saved with this round.",
-    revUseful:"How useful is the toolkit in practice?",
-    revEase:"How easy is it to use?",
-    revComplete:"How complete is the framework now?",
-    revClarity:"How clear was each part?", revLo:"1 = not clear at all", revHi:"5 = very clear", revClear:"Remove answer",
     step:"Step",
     tbd:"Still to come",
     pSnap:"Now",
@@ -997,7 +956,6 @@ const L = {
     confirmQ:"Remove everything you filled in? Save a file first if you want to keep it.",
     confirmYes:"Remove everything",
     confirmNo:"Keep it",
-    source:"Based on the HAWK Spiral paper (version 2 November 2026).",
     keep:"What you fill in stays in this browser on this device. Save a file to keep it or share it.",
     gWa:"Different workers",
     cycleLabel:"In this round",
@@ -1188,7 +1146,7 @@ const EASY = {
   EXAMPLES:[
     {
       title:"Assembly line example",
-      subtitle:"Made-up example from the paper · Company A, Line A. The company and the numbers are invented.",
+      subtitle:"Made-up example · Company A, Line A. The company and the numbers are invented.",
       context:{
         users:"A production manager makes the decisions. An engineer leads the process. Workers from both shifts explain how the work really goes and what goes wrong. Experts in quality, training, ergonomics, maintenance and technology also help. Taking part is part of the redesign, not only using the new technology.",
         boundary:"Company A makes three types of control modules for ventilation units. Line A has six operators per shift for assembly, inspection, repair and moving materials, plus a shift leader. The example covers the line from the start of an order to packing. Other lines and buying parts are not included.",
@@ -1359,9 +1317,6 @@ const TOUR = [
   { target:"#goto-template",
     std:{ title:"Moving around", text:"Jump to any part with these buttons. On the board, drag the empty background to move, and zoom with Ctrl + scroll, the zoom buttons or a double-click." },
     easy:{ title:"Moving around", text:"Use these buttons to jump to a step. Drag the empty background to move. Use Ctrl and scroll, or the + and − buttons, to zoom." } },
-  { target:"#tpl-review",
-    std:{ title:"Review of the framework", text:"Taking part in a workshop? Give your view of the framework here: how clear each part was, how useful it is in practice, how easy it is to use and how complete it is." },
-    easy:{ title:"Your opinion", text:"Did you take part in a workshop? Tell us here what you think." } },
   { target:"#actions",
     std:{ title:"Saving your work", text:"Entries stay in this browser only. Export saves a file you can share, or open again later with Import. The manual and the easy-language version are here too." },
     easy:{ title:"Saving", text:"What you write stays in this browser only. Save file keeps a copy you can share or open again later. Help and the easy language are here too." } },
@@ -1386,14 +1341,12 @@ const MANUAL = {
 <li><b>Specify intervention directions.</b> What could be changed in the tasks, knowledge, social and work context characteristics and the technology design to address the issue?</li></ol>
 <h3 class="dlg-sub">Worker attributes</h3>
 <p>The band at the top runs through all six steps. Tick the attributes you considered and note how they shaped the design. Record considerations for worker groups, not individuals.</p>
-<h3 class="dlg-sub">Review of the framework</h3>
-<p>Workshop participants: give your view of the framework in the box on the right of the template.</p>
 <h3 class="dlg-sub">Tips</h3>
 <ul><li><b>Show guidance</b> turns the help questions on or off; the <b>i</b> buttons explain each step.</li>
 <li>On the board, drag the empty background to move; zoom with Ctrl + scroll, the zoom buttons or a double-click. <b>Page view</b> shows everything as a normal page.</li>
 <li><b>Easy language</b> switches all text to simpler wording.</li>
 <li>Entries stay in this browser only. <b>Export</b> saves a file (open it again with <b>Import</b>); <b>Export CSV</b> gives a table for a spreadsheet.</li></ul>
-<p class="dlg-about">About: based on the HAWK Spiral manuscript (2 November 2026). ${FRAMEWORK.version}.</p>` },
+<p class="dlg-about">About: ${FRAMEWORK.version}.</p>` },
   easy:{ title:"How the tool works", html:`
 <p>This tool helps a team plan how new AI technology can make work better. You go through six steps. There are two tabs: <b>Fill in</b>, where you write, and <b>Example</b>, with a made-up example.</p>
 <h3 class="dlg-sub">Before you start</h3>
@@ -1409,13 +1362,11 @@ const MANUAL = {
 <li><b>Decide what to change.</b> What could you change in the tasks, the training, working together, the workplace or the technology?</li></ol>
 <h3 class="dlg-sub">Different workers</h3>
 <p>The band at the top is about all six steps. Tick what you looked at and write down what it changed. Write about groups of workers, not about one person.</p>
-<h3 class="dlg-sub">Your opinion</h3>
-<p>Did you take part in a workshop? Tell us what you think in the box on the right.</p>
 <h3 class="dlg-sub">Tips</h3>
 <ul><li><b>Show help text</b> shows or hides the help questions. The <b>i</b> buttons explain each step.</li>
 <li>Drag the empty background to move. Use Ctrl and scroll, or the + and − buttons, to zoom. <b>Show as page</b> shows everything as a normal page.</li>
 <li>What you write stays in this browser only. <b>Save file</b> keeps a copy. <b>Open file</b> opens it again.</li></ul>
-<p class="dlg-about">About: based on the HAWK Spiral paper (2 November 2026). ${FRAMEWORK.version}.</p>` },
+<p class="dlg-about">About: ${FRAMEWORK.version}.</p>` },
 };
 const LANG_SETS = { STEPS, SNAPSHOT_COLS, FUNCTIONS, WORK_DIMS, INTERVENTION_DIMS, PRINCIPLES, ATTR_DIMS, ATTRIBUTES, EXAMPLE_CONTEXT_FIELDS, EXAMPLES };
 const ORIGINAL = JSON.parse(JSON.stringify(LANG_SETS));
@@ -1455,10 +1406,7 @@ function blankState(){
   const rows = {}; FUNCTIONS.forEach(f => rows[f.id] = blankRow());
   const attributes = {}; ATTRIBUTES.forEach(a => attributes[a.id] = { considered:false, note:"" });
   const snapshot = {}; WORK_DIMS.forEach(d => snapshot[d.id] = { current:"", pain:"", needs:"" });
-  const clarity = {}; STEPS.forEach(st => clarity["s" + st.n] = ""); clarity.wa = "";
   return { meta:{ org:"", boundary:"", participants:"", date:"", cycle:"1" }, snapshot, rows, attributes,
-           review:{ useful:"", ease:"", complete:"",
-                    role:"", clarity, good:"", unclear:"", missing:"", use:"" },   /* role, good, unclear, missing, use: open answers from versions 14 to 17; kept in files, no longer shown */
            notes:{ changes:"", dependencies:"", nextCycle:"" },   /* closing answers from versions up to 13; no longer shown */
            savedAt:null };
 }
@@ -1569,7 +1517,7 @@ function renderSnapshot(){
       ${SNAPSHOT_COLS.map(c => field({ path:`snapshot.${d.id}.${c.id}`, label:c.label, placeholder:c.prompt || d.now })).join("")}
     </div>`).join("")}</div>`;
 }
-/* worker attributes band: three dimensions, each with its attributes (Appendix B, Table B1) */
+/* worker attributes band: three dimensions, each with its attributes */
 const attrName = a => (ui.lang === "easy" ? "" : a.code + ". ") + a.label;
 function waHead(idp, lead){
   return `<div class="wdd-head"><h2 id="${idp}-wa-h">${esc(t("waTitle"))}</h2>
@@ -1629,26 +1577,7 @@ function renderTemplate(){
           <textarea id="f-attributes-${a.id}-note" data-path="attributes.${a.id}.note" rows="2"${phAttr(t("waPh"))}>${esc(state.attributes[a.id].note)}</textarea></div>
       </div></div>`);
 
-  renderReview();
   updateProgress(); autosizeAll();
-}
-
-/* ---------- review of the framework (feedback from co-design workshop participants) ---------- */
-function reviewParts(){ return [...STEPS.map(st => ({ id:"s" + st.n, n:st.n, label:st.title })), { id:"wa", n:0, label:t("waTitle") }]; }
-function renderReview(){
-  const R = state.review, five = [1,2,3,4,5];
-  const rows = reviewParts().map(pt =>
-    `<span class="rl">${pt.n ? `<span class="gn" style="border-color:var(--s${pt.n}-b);background:var(--s${pt.n})">${pt.n}</span>` : `<span class="gn wa"></span>`}${esc(pt.label)}</span>` +
-    five.map(v => `<label class="r"><input type="radio" name="rv-${pt.id}" value="${v}" data-path="review.clarity.${pt.id}"${R.clarity[pt.id] === String(v) ? " checked" : ""} aria-label="${esc(pt.label)}: ${v}"><span>${v}</span></label>`).join("") +
-    `<button class="rc" type="button" data-rclear="${pt.id}" title="${esc(t("revClear"))}" aria-label="${esc(t("revClear"))}: ${esc(pt.label)}">×</button>`).join("");
-  $("#tpl-review").innerHTML = `<div><h2 id="tpl-rev-h">${esc(t("revTitle"))}</h2><p class="lede">${esc(t("revLede"))}</p></div>
-    <div><p class="rev-q">${esc(t("revClarity"))}</p>
-      <div class="rate" role="group" aria-label="${esc(t("revClarity"))}"><span></span>${five.map(v => `<span class="rh">${v}</span>`).join("")}<span></span>${rows}</div>
-      <p class="rate-scale">${esc(t("revLo"))} · ${esc(t("revHi"))}</p></div>
-    <div class="sum-fields">` +
-    field({ path:"review.useful", label:t("revUseful") }) +
-    field({ path:"review.ease", label:t("revEase") }) +
-    field({ path:"review.complete", label:t("revComplete") }) + `</div>`;
 }
 
 function rowDone(row){
@@ -1750,8 +1679,7 @@ function closeInfo(){ const d = $("#info"); if (d.close) d.close(); else d.remov
 function renderGoto(){
   const stepBtns = p => STEPS.map(s => `<button class="gbtn g-s${s.n}" type="button" data-goto="${p}-s${s.n}" title="${esc(t("step"))} ${s.n}: ${esc(s.title)}"><span class="gn">${s.n}</span>${esc(s.short)}</button>`).join("");
   const wa = p => `<button class="gbtn g-wa" type="button" data-goto="${p}-wa">${esc(t("gWa"))}</button>`;
-  $("#goto-template").innerHTML = `<span class="lbl">${esc(t("goto"))}</span>` + wa("tpl") + stepBtns("tpl") +
-    `<button class="gbtn" type="button" data-goto="tpl-review">${esc(t("gReview"))}</button>`;
+  $("#goto-template").innerHTML = `<span class="lbl">${esc(t("goto"))}</span>` + wa("tpl") + stepBtns("tpl");
   $("#goto-examples").innerHTML = `<span class="lbl">${esc(t("goto"))}</span><button class="gbtn" type="button" data-goto="ex-context">${esc(t("gContext"))}</button>` + wa("ex") + stepBtns("ex");
 }
 function applyStatic(){
@@ -1931,14 +1859,13 @@ function regionFor(key){
     return { B, r:{ x:0, y:0, w:snap.x + snap.w + 48, h:snap.y + snap.h } };
   }
   if (part === "wa") return { B, r:B.rectOf($("#" + p + "-wa")) };
-  if (part === "review") return { B, r:B.rectOf($("#tpl-review")) };
   return { B, r:{ x:0, y:0, w:B.bd.offsetWidth, h:B.bd.offsetHeight } };
 }
 function goTo(key, animate=true){
   const { B, r } = regionFor(key);
   const part = key.split("-")[1], p = key.split("-")[0];
   if (B.panel.classList.contains("is-canvas")){ B.show(r, animate, part === "wa"); return; }
-  let target = { s1:`#${p}-snap`, context:"#ex-head", start:`#board-${B.view} .btop`, wa:`#${p}-wa`, review:"#tpl-review" }[part] || `#${p}-grid`;
+  let target = { s1:`#${p}-snap`, context:"#ex-head", start:`#board-${B.view} .btop`, wa:`#${p}-wa` }[part] || `#${p}-grid`;
   /* page view on a narrow screen stacks each row, so go to the step's first cell rather than the grid top */
   const head = /^s[2-6]$/.test(part) && $(`#${p}-grid .colhead[data-step="${part.slice(1)}"]`);
   if (head && !head.offsetHeight) target = `#${p}-grid .frow .c${part.slice(1)}`;
@@ -2011,11 +1938,6 @@ function exportCSV(){
     add("worker attributes", "", D.name, a.code + ". " + a.label + " (considered)", state.attributes[a.id].considered ? "yes" : "no");
     add("worker attributes", "", D.name, a.code + ". " + a.label + " (notes)", state.attributes[a.id].note);
   });
-  const R = state.review, rv = "review of the framework";
-  reviewParts().forEach(pt => add(rv,"","",`${L.std.revClarity} ${pt.n ? pt.n + " " : ""}${pt.label} (1-5)`, R.clarity[pt.id]));
-  add(rv,"","",L.std.revUseful,R.useful);
-  add(rv,"","",L.std.revEase,R.ease);
-  add(rv,"","",L.std.revComplete,R.complete);
   const N = state.notes;   /* closing answers typed in versions up to 13, only when present */
   if ((N.changes + N.dependencies + N.nextCycle).trim()){
     add("closing (up to version 13)","","","What changes in this cycle?",N.changes);
@@ -2120,8 +2042,6 @@ document.addEventListener("input", e => {
   updateProgress(); scheduleSave();
 });
 document.addEventListener("click", e => {
-  const rc = e.target.closest("[data-rclear]");
-  if (rc){ state.review.clarity[rc.dataset.rclear] = ""; $$(`input[name="rv-${rc.dataset.rclear}"]`).forEach(i => i.checked = false); scheduleSave(); return; }
   const chip = e.target.closest(".chip[data-pr]");
   if (chip){
     const row = state.rows[chip.dataset.fn], id = chip.dataset.pr;
@@ -2196,7 +2116,6 @@ document.addEventListener("keydown", e => {
 loadState();
 $("#fw-short").textContent = FRAMEWORK.short;
 $("#fw-full").textContent = FRAMEWORK.full;
-$("#fw-status").textContent = FRAMEWORK.status;
 applyLanguage(); applyStatic();
 $$(".guide-toggle").forEach(x => x.checked = ui.guide);
 document.body.classList.toggle("hide-guide", !ui.guide);
